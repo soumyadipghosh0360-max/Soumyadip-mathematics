@@ -175,3 +175,35 @@
       <a href="#lab-data" class="glass-card p-5 rounded-xl block group">
         <div class="text-sky-400 font-mono text-lg mb-2">▤ 06</div>
         <h3 class="font-semibold text-white group-hover:text-sky-300 transition">Data analysis</h3>
+const scale = (canvas.width / 2 - 16) / maxCoord;
+// Axes
+ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, canvas.height); ctx.stroke();
+// Vector z
+const zx = cx + a * scale, zy = cy - b * scale;
+ctx.strokeStyle = '#22d3ee';
+ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(zx, zy); ctx.stroke();
+ctx.fillStyle = '#22d3ee';
+ctx.beginPath(); ctx.arc(zx, zy, 4, 0, Math.PI * 2); ctx.fill();
+// Vector z^k
+const zkx = cx + ak * scale, zky = cy - bk * scale;
+ctx.strokeStyle = '#c084fc';
+ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(zkx, zky); ctx.stroke();
+ctx.fillStyle = '#c084fc';
+ctx.beginPath(); ctx.arc(zkx, zky, 4, 0, Math.PI * 2); ctx.fill();
+}
+/* --- 08. THEORY SEARCH --- */
+function filterTheorems() {
+const q = document.getElementById('theorySearch').value.toLowerCase();
+document.querySelectorAll('.theorem-card').forEach(card => {
+card.style.display = card.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+});
+}
+// Initialize all labs on page load
+initGrid();
+plotFunction();
+generateGraph();
+updateComplex();
